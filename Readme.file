@@ -1,0 +1,60 @@
+# Credit Card Fraud Detection Project
+
+This project implements several machine learning models to detect fraudulent credit card transactions using a dataset hosted on Kaggle. The project explores different classification algorithms and addresses the challenge of class imbalance in the dataset.
+
+## Dataset
+
+The dataset used in this project is the "Credit Card Fraud Detection" dataset available on Kaggle. It contains anonymized credit card transactions, with features V1 through V28 being the result of a PCA transformation. The 'Time' and 'Amount' features are the only original features that have not been transformed. The target variable is 'Class', where 1 indicates a fraudulent transaction and 0 otherwise.
+
+## Project Steps
+
+The notebook covers the following steps:
+
+1.  **Data Loading and Exploration**: Downloading the dataset from Kaggle, loading it into a pandas DataFrame, and performing initial data exploration (checking class distribution, visualizing features).
+2.  **Data Preprocessing**: Scaling the 'Amount' and 'Time' features using `RobustScaler` and Min-Max scaling, respectively.
+3.  **Data Splitting**: Splitting the dataset into training, testing, and validation sets.
+4.  **Model Training and Evaluation (Imbalanced Data)**: Training and evaluating various classification models (Logistic Regression, Shallow Neural Network, Random Forest, Gradient Boosting Classifier, and Linear SVC) on the original imbalanced dataset.
+5.  **Handling Class Imbalance**: Creating a balanced dataset by undersampling the majority class (non-fraudulent transactions).
+6.  **Model Training and Evaluation (Balanced Data)**: Training and evaluating the same classification models on the balanced dataset.
+
+## Models Used
+
+*   Logistic Regression
+*   Shallow Neural Network (using TensorFlow/Keras)
+*   Random Forest Classifier
+*   Gradient Boosting Classifier
+*   Linear Support Vector Classifier (LinearSVC)
+
+## Getting Started
+
+### Prerequisites
+
+*   Google Colab environment or a local Python environment with the following libraries installed:
+    *   pandas
+    *   numpy
+    *   sklearn
+    *   tensorflow
+    *   matplotlib
+    *   kaggle (for downloading the dataset directly)
+
+### Running the Notebook
+
+1.  **Download the notebook**: If you are not using Google Colab, download the `.ipynb` file from the GitHub repository.
+2.  **Set up Kaggle API**: If you want to download the dataset directly using the provided code, make sure you have a `kaggle.json` file with your API credentials and place it in the correct directory as shown in the first code cell. Alternatively, you can download the dataset manually from Kaggle and place it in your working directory.
+3.  **Run the cells**: Execute the code cells in the notebook sequentially.
+
+## Results
+
+The notebook provides classification reports for each model on both the imbalanced and balanced datasets, allowing for comparison of their performance in detecting fraudulent transactions, especially in the presence of class imbalance.
+
+## Files in this Repository
+
+*   `[Your-Notebook-Name].ipynb`: The main Jupyter Notebook containing the project code.
+*   `kaggle.json` (Optional): Your Kaggle API credentials file (should not be publicly shared).
+
+## Future Work
+
+*   Explore other techniques for handling class imbalance (e.g., oversampling, SMOTE).
+*   Tune the hyperparameters of the models for better performance.
+*   Investigate other advanced classification algorithms.
+*   Implement cross-validation for more robust model evaluation.
